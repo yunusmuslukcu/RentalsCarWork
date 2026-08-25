@@ -1,9 +1,9 @@
 Bir araç kiralama sistemine ait yönetim panelidir.Buradaki projemde daha çok crud işlemleri ve linq sorguları ne gibi durumlarda kullanmam gerektiğini deneyimlemek istedim.
-***Ms Sql Server
-***.Net 9 
-***CodeFirst 
-***Linq
-***MVC
+* **Ms Sql Server**
+* **.Net 9**
+* **CodeFirst**
+* **Linq**
+* **MVC**
 <img width="1917" height="858" alt="Ekran görüntüsü 2026-08-25 194227" src="https://github.com/user-attachments/assets/8ab7ca0d-7929-43e2-b72a-1bccee691679" />
 
 <img width="1917" height="862" alt="Ekran görüntüsü 2026-08-25 194236" src="https://github.com/user-attachments/assets/0c311a6e-971f-41bf-8ebd-3f35e626af4d" />
