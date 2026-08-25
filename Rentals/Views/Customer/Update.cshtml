@@ -1,0 +1,67 @@
+﻿@model Rentals.Models.Customer
+
+@{
+    ViewData["Title"] = "Müşteri Düzenle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h5 class="mb-0 text-dark fw-bold">
+                    <i class="bi bi-pencil-square text-primary me-2"></i>Müşteri Düzenle
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Update" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <!-- Ad Soyad -->
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label fw-semibold text-muted">Ad Soyad</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted"><i class="bi bi-person"></i></span>
+                            <input asp-for="FullName" class="form-control" placeholder="Ad Soyad giriniz" required />
+                        </div>
+                    </div>
+
+                    <!-- Ehliyet No -->
+                    <div class="mb-3">
+                        <label asp-for="DrivingLicenseNumber" class="form-label fw-semibold text-muted">Ehliyet Numarası</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted"><i class="bi bi-card-heading"></i></span>
+                            <input asp-for="DrivingLicenseNumber" class="form-control" placeholder="Ehliyet No giriniz" required />
+                        </div>
+                    </div>
+
+                    <!-- Telefon -->
+                    <div class="mb-3">
+                        <label asp-for="Phone" class="form-label fw-semibold text-muted">Telefon</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted"><i class="bi bi-telephone"></i></span>
+                            <input asp-for="Phone" type="tel" class="form-control" placeholder="Telefon giriniz" required />
+                        </div>
+                    </div>
+
+                    <!-- E-Posta -->
+                    <div class="mb-4">
+                        <label asp-for="Email" class="form-label fw-semibold text-muted">E-Posta</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted"><i class="bi bi-envelope"></i></span>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="E-Posta giriniz" required />
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i> İptal
+                        </a>
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-arrow-repeat me-1"></i> Güncelle
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

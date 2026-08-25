@@ -1,0 +1,83 @@
+﻿@model Rentals.Models.Rental
+
+@{
+    ViewData["Title"] = "Yeni Kiralama";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h5 class="mb-0 text-dark fw-bold">
+                    <i class="bi bi-plus-circle text-primary me-2"></i>Yeni Kiralama Oluştur
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    <!-- Müşteri Seçimi -->
+                    <div class="mb-3">
+                        <label asp-for="CustomerId" class="form-label fw-semibold text-muted">Müşteri</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted"><i class="bi bi-person"></i></span>
+                            <select asp-for="CustomerId" class="form-select" required>
+                                <option value="">Müşteri Seçiniz...</option>
+                                @if (ViewBag.Customers != null)
+                                {
+                                    @foreach (var cust in (List<Rentals.Models.Customer>)ViewBag.Customers)
+                                    {
+                                        <option value="@cust.Id">@cust.FullName (@cust.Phone)</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Müsait Araç Seçimi -->
+                    <div class="mb-3">
+                        <label asp-for="CarId" class="form-label fw-semibold text-muted">Müsait Araç</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted"><i class="bi bi-car-front"></i></span>
+                            <select asp-for="CarId" class="form-select" required>
+                                <option value="">Müsait Araç Seçiniz...</option>
+                                @if (ViewBag.AvailableCars != null)
+                                {
+                                    @foreach (var car in (List<Rentals.Models.Car>)ViewBag.AvailableCars)
+                                    {
+                                        <option value="@car.Id">@car.Name - @car.Plate (@car.DailyPrice.ToString("C2")/gün)</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Başlangıç Tarihi -->
+                    <div class="mb-3">
+                        <label asp-for="StartDate" class="form-label fw-semibold text-muted">Başlangıç Tarihi</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted"><i class="bi bi-calendar-plus"></i></span>
+                            <input asp-for="StartDate" type="date" class="form-control" required />
+                        </div>
+                    </div>
+
+                    <!-- Bitiş Tarihi -->
+                    <div class="mb-4">
+                        <label asp-for="EndDate" class="form-label fw-semibold text-muted">Bitiş Tarihi</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted"><i class="bi bi-calendar-check"></i></span>
+                            <input asp-for="EndDate" type="date" class="form-control" required />
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i> Listeye Dön
+                        </a>
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-check-circle me-1"></i> Kiralamayı Başlat
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

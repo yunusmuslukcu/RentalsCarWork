@@ -1,0 +1,108 @@
+﻿@model List<Rentals.Models.Rental>
+
+@{
+    ViewData["Title"] = "Kiralama Listesi";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+        <h5 class="mb-0 text-dark fw-bold">
+            <i class="bi bi-calendar2-check-fill text-primary me-2"></i>Kiralama Yönetimi
+        </h5>
+        <a asp-action="Create" class="btn btn-primary d-flex align-items-center gap-2">
+            <i class="bi bi-plus-circle"></i> Yeni Kiralama Oluştur
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Müşteri</th>
+                        <th>Kiralanan Araç</th>
+                        <th>Başlangıç Tarihi</th>
+                        <th>Bitiş Tarihi</th>
+                        <th>Toplam Tutar</th>
+                        <th class="text-end pe-4" style="width: 20%;">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-medium text-dark">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-person-circle text-secondary fs-5"></i>
+                                        <span>@(item.Customer?.FullName ?? "Bilinmiyor")</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border px-3 py-2">
+                                        <i class="bi bi-car-front-fill me-1 text-secondary"></i>@(item.Car?.Name ?? "Araç Seçilmedi")
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">
+                                        <i class="bi bi-calendar-event me-1"></i>@item.StartDate.ToString("dd.MM.yyyy")
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">
+                                        <i class="bi bi-calendar-check me-1"></i>@item.EndDate.ToString("dd.MM.yyyy")
+                                    </span>
+                                </td>
+                                <td class="text-success fw-bold">@item.TotalPrice.ToString("C2")</td>
+                                <td class="text-end pe-4">
+                                    <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning me-1" title="Düzenle">
+                                        <i class="bi bi-pencil-square"></i> Düzenle
+                                    </a>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteRental(@item.Id, '@(item.Customer?.FullName)', '@(item.Car?.Name)')" title="Sil">
+                                        <i class="bi bi-trash"></i> İptal / Sil
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                <i class="bi bi-inbox fs-2 d-block mb-2"></i>Henüz aktif bir kiralama kaydı bulunmuyor.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Gizli Silme Formu -->
+<form id="deleteForm" asp-action="DeleteConfirmed" method="post" style="display: none;">
+    <input type="hidden" name="id" id="deleteRentalId" />
+</form>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function deleteRental(id, customer, car) {
+        Swal.fire({
+        title: 'Kiralama İptal Edilsin mi?',
+        text: `${customer} kişisine ait "${car}" araç kiralaması silinecek ve araç tekrar müsait duruma getirilecektir.`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Evet, İptal Et ve Sil!',
+        cancelButtonText: 'Vazgeç'
+        }).then((result) => {
+        if (result.isConfirmed) {
+        document.getElementById('deleteRentalId').value = id;
+        document.getElementById('deleteForm').submit();
+        }
+        });
+        }
+    </script>
+}
